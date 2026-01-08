@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALMI Fitness - Full Flow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <header>
+
+            <p class="tagline" id="flow-tagline">Start Your Transformation.</p>
+        </header>
+
+        <div class="progress-bar-container" id="progressContainer" style="display: none;">
+            <div class="progress-bar" style="width: 33%;"></div>
+        </div>
+
+        <div id="register-stage" class="stage active">
+            <main>
+                <h2>Join the Powerhouse.</h2>
+
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label for="email-reg"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email-reg" name="email" placeholder="Your best email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password-reg"><i class="fas fa-key"></i> Password</label>
+                        <input type="password" id="password-reg" name="password" placeholder="Create a strong password"
+                            required>
+                    </div>
+
+                    <div class="input-group checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms</a> and <a href="#">Privacy
+                                Policy</a>.</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+
+                <div class="separator">OR</div>
+
+                <div class="social-login">
+                    <button class="social-btn google"><i class="fab fa-google"></i> Continue with Google</button>
+                    <button class="social-btn apple"><i class="fab fa-apple"></i> Continue with Apple</button>
+                </div>
+
+                <div class="switch-link">
+                    Already a member? <a href="#" onclick="showStage('login')">Log In</a>
+                </div>
+            </main>
+        </div>
+
+        <div id="login-stage" class="stage">
+            <main>
+                <h2>Welcome Back, Champion!</h2>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="email"><i class="fas fa-user"></i> Email or Username</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email or username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="link-group">
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+
+                <div class="separator">OR</div>
+
+                <div class="social-login">
+                    <button class="social-btn google"><i class="fab fa-google"></i> Continue with Google</button>
+                    <button class="social-btn apple"><i class="fab fa-apple"></i> Continue with Apple</button>
+                </div>
+
+                <div class="switch-link">
+                    New to the team? <a href="#" onclick="showStage('register')">Sign Up</a>
+                </div>
+            </main>
+        </div>
+
+        <div id="details-stage" class="stage">
+            <main>
+                <h2>Tell Us About Yourself!</h2>
+                <p class="subtitle">We need this data to create your personalized fitness plan.</p>
+
+                <form id="personalDetailsForm">
+                    <div class="input-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="First and last name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="age"><i class="fas fa-birthday-cake"></i> Age</label>
+                        <input type="number" id="age" name="age" placeholder="e.g., 28" min="15" max="100" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="weight"><i class="fas fa-weight-hanging"></i> Current Weight</label>
+                        <div class="unit-selector">
+                            <input type="number" id="weight" name="weight" placeholder="e.g., 75.5" step="0.1" required>
+                            <select id="weightUnit" name="weightUnit">
+                                <option value="kg">kg</option>
+                                <option value="lb">lbs</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height"><i class="fas fa-ruler-vertical"></i> Height</label>
+                        <div class="unit-selector">
+                            <input type="text" id="height" name="height" placeholder="e.g., 175" required>
+                            <select id="heightUnit" name="heightUnit">
+                                <option value="cm">cm</option>
+                                <option value="ft">ft/in</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Save & Continue</button>
+
+                </form>
+            </main>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 2. JAVASCRIPT LOGIC (Single-Page Application & Form Handling) ---
+
+        const stages = {
+            'register': { id: 'register-stage', tagline: 'Start Your Transformation.', hideProgress: true },
+            'login': { id: 'login-stage', tagline: 'Ignite Your Power.', hideProgress: true },
+            'details': { id: 'details-stage', tagline: 'Final Step: Personalization.', hideProgress: false }
+        };
+        const flowTagline = document.getElementById('flow-tagline');
+        const progressContainer = document.getElementById('progressContainer');
+        const heightUnitSelect = document.getElementById('heightUnit');
+
+
+        // Function to control which stage is visible
+        function showStage(stageName) {
+            Object.keys(stages).forEach(key => {
+                const stageElement = document.getElementById(stages[key].id);
+                if (key === stageName) {
+                    stageElement.classList.add('active');
+                    flowTagline.textContent = stages[key].tagline;
+                    progressContainer.style.display = stages[key].hideProgress ? 'none' : 'block';
+                } else {
+                    stageElement.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize the app to the first stage: Register
+        document.addEventListener('DOMContentLoaded', () =>
+            showStage('register'));
+
+        // --- Form Handlers ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            showStage('register');
+
+            document.getElementById('registerForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const email = document.getElementById("email-reg").value;
+                const password = document.getElementById("password-reg").value;
+
+                fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, password: password })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        alert(data.message);
+                        if (data.message === "Registration successful") {
+                            showStage('login');
+                        }
+                    });
+            });
+
+            // ✅ FIXED LOGIN HANDLER
+            document.getElementById('loginForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const email = document.getElementById("email").value;
+                const password = document.getElementById("password").value;
+
+                fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        alert(data.message);
+                        if (data.message === "Login success") {
+                            if (data.details_filled) {
+                                window.location.href = "/";
+                            } else {
+                                showStage('details');
+                            }
+                        }
+                    });
+            });
+
+        });
+        // Stage 3: Personal Details Form Submission
+        document.getElementById('personalDetailsForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                weight: document.getElementById('weight').value,
+                height: document.getElementById('height').value,
+                unit_weight: document.getElementById('weightUnit').value,
+                unit_height: document.getElementById('heightUnit').value
+            };
+
+            fetch('/update-details', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.message === "Details updated successfully") {
+                        window.location.href = "/";
+                    }
+                });
+        });
+
+        // Stage 3: Dynamic Unit Switching Logic
+        heightUnitSelect.addEventListener('change', function () {
+            updateHeightPlaceholder(this.value);
+        });
+
+
+        function updateHeightPlaceholder(unit) {
+            const heightInput = document.getElementById('height');
+            if (unit === 'cm') {
+                heightInput.placeholder = 'e.g., 175';
+                heightInput.type = 'number';
+                heightInput.step = '1';
+            } else if (unit === 'ft') {
+                heightInput.placeholder = 'e.g., 5 ft 9 in or 5.9';
+                heightInput.type = 'text';
+            }
+        } 
+    </script>
+</body>
+
+</html>

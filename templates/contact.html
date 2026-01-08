@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <!-- 1️⃣ LOGO (LEFT) -->
+        <div class="logo">
+            <a href="/">
+                <img src="/static/images/ChatGPT Image Dec 5, 2025, 12_07_19 PM.png" alt="Logo">
+            </a>
+        </div>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- 2️⃣ NAV LINKS (CENTER) -->
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/programs">Programs</a></li>
+            <li><a href="/trainers">Trainers</a></li>
+            <li><a href="/membership">Membership</a></li>
+            <li><a href="/stories">Success Stories</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+
+        <!-- 3️⃣ AUTH AREA (RIGHT) -->
+        <div id="auth-area" class="auth-area">
+            <a href="/login" class="login-btn">Login</a>
+        </div>
+
+    </header>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function () {
+            this.classList.toggle('active');
+            document.querySelector('.nav-links').classList.toggle('active');
+            document.querySelector('.auth-area').classList.toggle('active');
+        });
+    </script>
+
+    <!-- Header Section -->
+    <div class="header">CONTACT US</div>
+
+    <!-- Contact Section -->
+    <div class="contact-container">
+
+        <!-- Contact Information -->
+        <div class="contact-info">
+            <h2>Reach Us</h2>
+
+            <div class="contact-item">
+                <span>📍 Address:</span><br>
+                Almis Fitness Center,<br>
+                1 Floor, 7-3, Madley Rd, T. Nagar, Chennai, Tamil Nadu 600017
+            </div>
+
+            <div class="contact-item">
+                <span>📞 Phone:</span><br>
+                +91 98765 43210
+            </div>
+
+            <div class="contact-item">
+                <span>📧 Email:</span><br>
+                almis_fitness@gmail.com
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+            <h2>Send a Message</h2>
+
+            <form id="contactForm">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Subject" required>
+                <textarea placeholder="Your Message..." required></textarea>
+                <button class="btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+    <!--JavaScript-->
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            fetch("/submit-contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: document.querySelector("input[placeholder='Your Name']").value,
+                    email: document.querySelector("input[placeholder='Your Email']").value,
+                    subject: document.querySelector("input[placeholder='Subject']").value,
+                    message: document.querySelector("textarea").value
+                })
+            })
+                .then(res => res.json())
+                .then(data => alert(data.message));
+        });
+    </script>
+
+</body>
+
+</html>

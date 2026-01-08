@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALMI Fitness Center - Trainers</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <!-- 1️⃣ LOGO (LEFT) -->
+        <div class="logo">
+            <a href="/">
+                <img src="/static/images/ChatGPT Image Dec 5, 2025, 12_07_19 PM.png" alt="Logo">
+            </a>
+        </div>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- 2️⃣ NAV LINKS (CENTER) -->
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/programs">Programs</a></li>
+            <li><a href="/trainers">Trainers</a></li>
+            <li><a href="/membership">Membership</a></li>
+            <li><a href="/stories">Success Stories</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+
+        <!-- 3️⃣ AUTH AREA (RIGHT) -->
+        <div id="auth-area" class="auth-area">
+            <a href="/login" class="login-btn">Login</a>
+        </div>
+
+    </header>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function () {
+            this.classList.toggle('active');
+            document.querySelector('.nav-links').classList.toggle('active');
+            document.querySelector('.auth-area').classList.toggle('active');
+        });
+    </script>
+
+    <header class="trainers-header">
+        <h1>ALMI FITNESS CENTER - TRAINERS</h1>
+    </header>
+
+    <section class="trainer-section">
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a" alt="John" />
+            <h3>John</h3>
+            <p>Strength & Conditioning Coach</p>
+            <p>Timing: 6 AM – 10 AM</p>
+            <p>Cost: ₹5000/month</p>
+            <p>Contact: 9000011111</p>
+            <button
+                style="margin-top:10px; padding:10px 18px; background:red; color:white; border:none; cursor:pointer; border-radius:8px; font-weight:bold;"
+                onclick="bookTrainer('John')">Book Session</button>
+        </div>
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" alt="Emma" />
+            <h3>Emma</h3>
+            <p>Yoga & Flexibility Trainer</p>
+            <p>Timing: 10 AM – 1 PM</p>
+            <p>Cost: ₹4500/month</p>
+            <p>Contact: 9000022222</p>
+            <button
+                style="margin-top:10px; padding:10px 18px; background:red; color:white; border:none; cursor:pointer; border-radius:8px; font-weight:bold;"
+                onclick="bookTrainer('Emma')">Book Session</button>
+        </div>
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde" alt="Alex" />
+            <h3>Alex</h3>
+            <p>Weight Loss Specialist</p>
+            <p>Timing: 2 PM – 5 PM</p>
+            <p>Cost: ₹5500/month</p>
+            <p>Contact: 9000033333</p>
+            <button
+                style="margin-top:10px; padding:10px 18px; background:red; color:white; border:none; cursor:pointer; border-radius:8px; font-weight:bold;"
+                onclick="bookTrainer('Alex')">Book Session</button>
+        </div>
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39" alt="Mia" />
+            <h3>Raghul</h3>
+            <p>Cardio & HIIT Instructor</p>
+            <p>Timing: 5 PM – 8 PM</p>
+            <p>Cost: ₹4800/month</p>
+            <p>Contact: 9000044444</p>
+            <button
+                style="margin-top:10px; padding:10px 18px; background:red; color:white; border:none; cursor:pointer; border-radius:8px; font-weight:bold;"
+                onclick="bookTrainer('Raghul')">Book Session</button>
+        </div>
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d" alt="David" />
+            <h3>David</h3>
+            <p>Zumba & Aerobics Trainer</p>
+            <p>Timing: 8 AM – 11 AM</p>
+            <p>Cost: ₹4200/month</p>
+            <p>Contact: 9000055555</p>
+            <button
+                style="margin-top:10px; padding:10px 18px; background:red; color:white; border:none; cursor:pointer; border-radius:8px; font-weight:bold;"
+                onclick="bookTrainer('David')">Book Session</button>
+        </div>
+
+    </section>
+
+    <footer class="trainers-footer">
+        © 2025 ALMI Fitness Center | All Rights Reserved
+        <div style="margin-top:10px;">
+            <span>Follow us:</span><br>
+            <span>📸 Instagram | 👍 Facebook | ▶ YouTube</span>
+        </div>
+    </footer>
+
+    <!-- PAYMENT MODAL -->
+    <div id="paymentModal" class="modal"
+        style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.8);">
+        <div class="modal-content"
+            style="background-color:#fefefe; margin:15% auto; padding:20px; border:1px solid #888; width:90%; max-width:400px; border-radius:10px; text-align:center; color:black;">
+            <span class="close" onclick="closeModal()"
+                style="color:#aaa; float:right; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
+            <h2>Book Session</h2>
+            <p id="modalTrainerName" style="font-weight:bold; font-size:1.2em;"></p>
+            <p id="modalPrice" style="color:green; font-size:1.5em; margin:10px 0;">₹500</p>
+
+            <div id="qrContainer" style="margin:20px 0;">
+                <img id="upiQr" src="" alt="QR Code" style="width:200px; height:200px;">
+                <p>Scan to Pay</p>
+            </div>
+
+            <a id="payBtn" href="#" class="btn"
+                style="background-color:#28a745; margin-bottom:10px; display:inline-block; padding:10px 20px; text-decoration:none; color:white; border-radius:5px;">Pay
+                via GPay / UPI</a>
+            <br>
+            <button onclick="confirmPayment()" class="btn"
+                style="background-color:#007bff; margin-top:10px; padding:10px 20px; color:white; border:none; border-radius:5px; cursor:pointer;">I
+                Have Paid</button>
+        </div>
+    </div>
+
+    <script>
+        let currentBooking = {};
+
+        function bookTrainer(name) {
+            const price = 500;
+            currentBooking = { trainer: name, price: price };
+            openModal(name, price);
+        }
+
+        function openModal(name, price) {
+            document.getElementById('modalTrainerName').innerText = "Trainer: " + name;
+
+            // UPI Config
+            const upiId = "thangasaranya2003@oksbi";
+            const payeeName = "Almi Fitness";
+            const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${price}&cu=INR`;
+
+            // Set QR Code
+            document.getElementById('upiQr').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`;
+
+            // Set Deep Link
+            document.getElementById('payBtn').href = upiLink;
+
+            document.getElementById('paymentModal').style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = "none";
+        }
+
+        function confirmPayment() {
+            fetch("/book-session", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    trainer: currentBooking.trainer,
+                    price: currentBooking.price,
+                    payment_status: "initiated",
+                    date: new Date()
+                })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message + "\n\nSession Booked!");
+                    closeModal();
+                });
+        }
+
+        // Close modal if clicking outside
+        window.onclick = function (event) {
+            if (event.target == document.getElementById('paymentModal')) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>

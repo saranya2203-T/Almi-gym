@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <!-- 1️⃣ LOGO (LEFT) -->
+        <div class="logo">
+            <a href="/">
+                <img src="/static/images/ChatGPT Image Dec 5, 2025, 12_07_19 PM.png" alt="Logo">
+            </a>
+        </div>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- 2️⃣ NAV LINKS (CENTER) -->
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/programs">Programs</a></li>
+            <li><a href="/trainers">Trainers</a></li>
+            <li><a href="/membership">Membership</a></li>
+            <li><a href="/stories">Success Stories</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+
+        <!-- 3️⃣ AUTH AREA (RIGHT) -->
+        <div id="auth-area" class="auth-area">
+            <a href="/login" class="login-btn">Login</a>
+        </div>
+
+    </header>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function () {
+            this.classList.toggle('active');
+            document.querySelector('.nav-links').classList.toggle('active');
+            document.querySelector('.auth-area').classList.toggle('active');
+        });
+    </script>
+
+    <section class="testimonials">
+        <h2>Inspirational Success Stories</h2>
+        <p>Your fitness journey begins today.</p>
+
+        <div class="card-container">
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://www.shutterstock.com/image-photo/portrait-mature-man-before-after-260nw-1303099510.jpg"
+                        alt="">
+                </div>
+                <h3>Kevin Lorenz</h3>
+                <p>A powerful transformation built through discipline, consistency, and smart training.</p>
+                <button class="btn">MORE</button>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://cdn.images.express.co.uk/img/dynamic/1/590x/1679677_1.jpg" alt="">
+                </div>
+                <h3>Harry Patterson</h3>
+                <p>Proved that results come when dedication meets the right guidance.</p>
+                <button class="btn">MORE</button>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://t4.ftcdn.net/jpg/15/46/91/75/360_F_1546917542_e3BdvBMI52XHfspV3RBrob9Wdt1Dh932.jpg"
+                        alt="">
+                </div>
+                <h3>Julia Smith</h3>
+                <p>Proof that anyone can transform with the right mindset and routine.</p>
+                <button class="btn">MORE</button>
+            </div>
+
+        </div>
+
+        <p class="credit">Image from users permission</p>
+    </section>
+
+    <script>
+        document.querySelectorAll(".card").forEach(card => {
+            card.addEventListener("mousemove", e => {
+                let rect = card.getBoundingClientRect();
+                let x = e.clientX - rect.left;
+                let y = e.clientY - rect.top;
+
+                let centerX = rect.width / 2;
+                let centerY = rect.height / 2;
+
+                let rotateX = (y - centerY) / 20;
+                let rotateY = (centerX - x) / 20;
+
+                card.style.transform =
+                    " rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)";
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.transform =
+                    "rotateX(0deg) rotateY(0deg) scale(1)";
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Plans</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <!-- 1️⃣ LOGO (LEFT) -->
+        <div class="logo">
+            <a href="/">
+                <img src="/static/images/ChatGPT Image Dec 5, 2025, 12_07_19 PM.png" alt="Logo">
+            </a>
+        </div>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- 2️⃣ NAV LINKS (CENTER) -->
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/programs">Programs</a></li>
+            <li><a href="/trainers">Trainers</a></li>
+            <li><a href="/membership">Membership</a></li>
+            <li><a href="/stories">Success Stories</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+
+        <!-- 3️⃣ AUTH AREA (RIGHT) -->
+        <div id="auth-area" class="auth-area">
+            <a href="/login" class="login-btn">Login</a>
+        </div>
+
+    </header>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function () {
+            this.classList.toggle('active');
+            document.querySelector('.nav-links').classList.toggle('active');
+            document.querySelector('.auth-area').classList.toggle('active');
+        });
+    </script>
+
+    <!-- HEADER IMAGE SECTION -->
+    <div class="header">OUR MEMBERSHIP PLANS</div>
+
+    <!-- MEMBERSHIP CARDS -->
+    <div class="container">
+
+        <!-- Basic Plan -->
+        <div class="plan-box">
+            <div class="plan-title">Basic Plan</div>
+            <div class="price">₹1 / month</div>
+            <ul>
+                <li>✔ Access to gym floor</li>
+                <li>✔ Basic equipment usage</li>
+                <li>✔ Locker access</li>
+                <li>✘ No personal trainer</li>
+            </ul>
+            <a href="#" class="btn" onclick="joinPlan('Basic Plan')">Join Now</a>
+        </div>
+
+        <!-- Standard Plan -->
+        <div class="plan-box">
+            <div class="plan-title">Standard Plan</div>
+            <div class="price">₹999 / month</div>
+            <ul>
+                <li>✔ Access to gym floor</li>
+                <li>✔ All equipment usage</li>
+                <li>✔ 2 Personal sessions weekly</li>
+                <li>✔ Free diet consultation</li>
+            </ul>
+            <a href="#" class="btn" onclick="joinPlan('Standard Plan')">Join Now</a>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="plan-box">
+            <div class="plan-title">Premium Plan</div>
+            <div class="price">₹1499 / month</div>
+            <ul>
+                <li>✔ Unlimited access</li>
+                <li>✔ Personal trainer</li>
+                <li>✔ Customized diet plan</li>
+                <li>✔ Weekly body analysis</li>
+                <li>✔ Steam bath & relaxation zone</li>
+            </ul>
+            <a href="#" class="btn" onclick="joinPlan('Premium Plan')">Join Now</a>
+        </div>
+
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div id="paymentModal" class="modal"
+        style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.8);">
+        <div class="modal-content"
+            style="background-color:#fefefe; margin:15% auto; padding:20px; border:1px solid #888; width:90%; max-width:400px; border-radius:10px; text-align:center; color:black;">
+            <span class="close" onclick="closeModal()"
+                style="color:#aaa; float:right; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
+            <h2>Confirm Membership</h2>
+            <p id="modalPlanName" style="font-weight:bold; font-size:1.2em;"></p>
+            <p id="modalPrice" style="color:green; font-size:1.5em; margin:10px 0;"></p>
+
+            <div id="qrContainer" style="margin:20px 0;">
+                <img id="upiQr" src="" alt="QR Code" style="width:200px; height:200px;">
+                <p>Scan to Pay</p>
+            </div>
+
+            <a id="payBtn" href="#" class="btn" style="background-color:#28a745; margin-bottom:10px;">Pay via GPay /
+                UPI</a>
+            <br>
+            <button onclick="confirmPayment()" class="btn" style="background-color:#007bff; margin-top:10px;">I Have
+                Paid</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPlan = {};
+
+        function joinPlan(planName) {
+            let price = 0;
+            if (planName === 'Basic Plan') price = 1;
+            else if (planName === 'Standard Plan') price = 999;
+            else if (planName === 'Premium Plan') price = 1499;
+
+            currentPlan = { name: planName, price: price };
+            openModal(planName, price);
+        }
+
+        function openModal(name, price) {
+            document.getElementById('modalPlanName').innerText = name;
+            document.getElementById('modalPrice').innerText = "₹" + price;
+
+            // UPI Config
+            const upiId = "thangasaranya2003@oksbi";
+            const payeeName = "Almi Fitness";
+            const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${price}&cu=INR`;
+
+            // Set QR Code
+            document.getElementById('upiQr').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`;
+
+            // Set Deep Link
+            document.getElementById('payBtn').href = upiLink;
+
+            document.getElementById('paymentModal').style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = "none";
+        }
+
+        function confirmPayment() {
+            fetch("/join-membership", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    plan: currentPlan.name,
+                    price: currentPlan.price,
+                    payment_status: "initiated",
+                    date: new Date()
+                })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message + "\n\nWelcome to the club!");
+                    closeModal();
+                });
+        }
+
+        // Close modal if clicking outside
+        window.onclick = function (event) {
+            if (event.target == document.getElementById('paymentModal')) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
